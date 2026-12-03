@@ -751,14 +751,7 @@
 }
 
 
-/* Embedded sponsorship packet and tier amounts. */
-.sponsor-tier__amount {
-  display: block;
-  margin-top: 0.3rem;
-  font-size: 0.6rem;
-  letter-spacing: 0.14em;
-  color: var(--color-muted);
-}
+/* Embedded sponsorship packet. */
 
 .packet-frame {
   margin-top: 2.5rem;
