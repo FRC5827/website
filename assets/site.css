@@ -710,12 +710,24 @@
   gap: 0.9rem;
 }
 
+.sponsor-tier__head {
+  display: grid;
+  gap: 0.4rem;
+}
+
 .sponsor-tier__label {
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-ink);
+}
+
+.sponsor-tier__note {
+  max-width: 58rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--color-muted);
 }
 
 .sponsor-tier .logo-marquee {
@@ -738,13 +750,6 @@
   animation-duration: 36s;
 }
 
-@media (min-width: 768px) {
-  .sponsor-tier {
-    grid-template-columns: 10rem minmax(0, 1fr);
-    align-items: center;
-    gap: 1.5rem;
-  }
-}
 
 /* Embedded sponsorship packet and tier amounts. */
 .sponsor-tier__amount {
