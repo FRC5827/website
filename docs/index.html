@@ -510,15 +510,15 @@
                 <dd
                   class="mt-2 font-display text-[clamp(2.1rem,4vw,3rem)] leading-none text-ink"
                 >
-                  2016
+                  <number-flow data-value="2016">2016</number-flow>
                 </dd>
               </div>
               <div class="sm:px-7 sm:first:pl-0 sm:last:pr-0">
-                <dt class="eyebrow text-muted">Students</dt>
+                <dt class="eyebrow text-muted">Weeks to build</dt>
                 <dd
                   class="mt-2 font-display text-[clamp(2.1rem,4vw,3rem)] leading-none text-ink"
                 >
-                  90+
+                  <number-flow data-value="6">6</number-flow>
                 </dd>
               </div>
               <div class="sm:px-7 sm:first:pl-0 sm:last:pr-0">
@@ -526,7 +526,7 @@
                 <dd
                   class="mt-2 font-display text-[clamp(2.1rem,4vw,3rem)] leading-none text-ink"
                 >
-                  3
+                  <number-flow data-value="3">3</number-flow>
                 </dd>
               </div>
               <div class="sm:px-7 sm:first:pl-0 sm:last:pr-0">
@@ -534,7 +534,7 @@
                 <dd
                   class="mt-2 font-display text-[clamp(2.1rem,4vw,3rem)] leading-none text-ink"
                 >
-                  7
+                  <number-flow data-value="7">7</number-flow>
                 </dd>
               </div>
             </dl>
@@ -643,7 +643,7 @@
                     A decade in the shop
                   </h3>
                   <p class="mt-3 text-[0.95rem] leading-relaxed text-muted">
-                    Code Purple started in 2016 with a handful of students in one classroom. Now there are more than 90 of us, three shop rooms and a full competition season.
+                    Code Purple started in 2016 with a handful of students in one classroom. Now we have three shop rooms and a full competition season.
                   </p>
                   <a
                     class="link-arrow mt-auto pt-7 text-purple"
@@ -1990,5 +1990,62 @@
     </div>
 
     <script src="assets/site.js" defer></script>
+    <script type="module">
+      import "./assets/vendor/number-flow.js";
+
+      const flows = Array.from(
+        document.querySelectorAll("number-flow[data-value]"),
+      );
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      if (flows.length) {
+        // A year reads as 2016, not 2,016.
+        flows.forEach((flow) => {
+          flow.format = { useGrouping: false };
+        });
+
+        const countUp = () => {
+          flows.forEach((flow, index) => {
+            window.setTimeout(() => {
+              flow.update(Number(flow.dataset.value));
+            }, index * 90);
+          });
+        };
+
+        const begin = () => {
+          const fonts = document.fonts && document.fonts.ready;
+          if (!fonts) {
+            countUp();
+            return;
+          }
+          Promise.race([
+            fonts,
+            new Promise((resolve) => window.setTimeout(resolve, 1200)),
+          ]).then(countUp);
+        };
+
+        if (reduceMotion) {
+          flows.forEach((flow) => flow.update(Number(flow.dataset.value)));
+        } else {
+          flows.forEach((flow) => flow.update(0));
+          const row = flows[0].closest("dl") || flows[0];
+          if (!("IntersectionObserver" in window)) {
+            begin();
+          } else {
+            const observer = new IntersectionObserver(
+              (entries) => {
+                if (!entries.some((entry) => entry.isIntersecting)) return;
+                observer.disconnect();
+                begin();
+              },
+              { rootMargin: "0px 0px 12% 0px" },
+            );
+            observer.observe(row);
+          }
+        }
+      }
+    </script>
   </body>
 </html>
