@@ -583,3 +583,27 @@
     color: var(--color-purple);
   }
 }
+
+/* Footer social marks: TBA and Match13 use their logos, tinted by the link. */
+.brand-mark {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentColor;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.brand-mark--tba {
+  -webkit-mask-image: url("logos/tba-lamp.svg");
+  mask-image: url("logos/tba-lamp.svg");
+}
+
+.brand-mark--m13 {
+  -webkit-mask-image: url("logos/match13-mark.png");
+  mask-image: url("logos/match13-mark.png");
+}
