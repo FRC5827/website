@@ -199,6 +199,62 @@
   color: var(--color-muted);
 }
 
+/* On narrow screens the branches stack, so draw a tree rail down the left
+   and connect each card so the reporting direction stays readable. */
+@media (max-width: 1023.98px) {
+  .org-ceo-row {
+    justify-content: flex-start;
+  }
+
+  .org-ceo-row::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 1.15rem;
+    width: 1.5px;
+    height: 1.25rem;
+    background: var(--org-line);
+  }
+
+  .org-branches {
+    position: relative;
+    margin-top: 1.25rem;
+    margin-left: 1.15rem;
+    padding-left: 1.15rem;
+    border-left: 1.5px solid var(--org-line);
+  }
+
+  .org-branch::before {
+    content: "";
+    position: absolute;
+    top: 3.25rem;
+    left: -1.15rem;
+    width: 1.15rem;
+    height: 1.5px;
+    background: var(--org-line);
+  }
+
+  .org-branch--cto::before {
+    background: var(--org-line-strong);
+  }
+
+  .org-child::before,
+  .org-team-wrap::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 1.5px;
+    height: 0.75rem;
+    background: var(--org-line);
+    transform: translateX(-50%);
+  }
+
+  .org-team-wrap::before {
+    background: var(--org-line-strong);
+  }
+}
+
 @media (min-width: 1024px) {
   .org-panel {
     padding: 2.25rem 2.5rem;

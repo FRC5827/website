@@ -80,6 +80,10 @@
                 >Home</a
               ><a
                 class="rounded-full px-3.5 py-2 text-[0.9rem] transition-colors text-ink/65 hover:bg-ink/5 hover:text-ink"
+                href="../robots/"
+                >Robots</a
+              ><a
+                class="rounded-full px-3.5 py-2 text-[0.9rem] transition-colors text-ink/65 hover:bg-ink/5 hover:text-ink"
                 href="../about/"
                
                 >About</a
@@ -160,6 +164,10 @@
                 href="../"
                
                 >Home</a
+              ><a
+                class="flex items-center justify-between rounded-xl px-4 py-3 text-[1.02rem] transition-colors text-ink/75 hover:bg-ink/5"
+                href="../robots/"
+                >Robots</a
               ><a
                 class="flex items-center justify-between rounded-xl px-4 py-3 text-[1.02rem] transition-colors text-ink/75 hover:bg-ink/5"
                 href="../about/"
@@ -254,7 +262,7 @@
         </section>
         <section class="bg-paper py-20 sm:py-28">
           <div
-            class="shell grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16"
+            class="shell max-w-3xl grid grid-cols-1 gap-12"
           >
             <div class="min-w-0">
               <div class="flex flex-col gap-6">
@@ -403,9 +411,6 @@
                           class="mt-1.5 font-display text-[0.8rem] break-words uppercase sm:text-[0.92rem]"
                         >
                           Lake Washington High School
-                        </p>
-                        <p class="mt-1 text-sm text-muted">
-                          North wing robotics room · Kirkland, Washington
                         </p>
                       </div>
                     </div>
@@ -646,72 +651,20 @@
                 </li>
               </ul>
             </div>
-            <div class="min-w-0">
-              <div
-                class="ph rounded-2xl"
-                role="img"
-                aria-label="Map placeholder"
-                style="aspect-ratio: 5 / 4"
-              >
-                <span class="ph-corner">Img</span
-                ><span class="ph-body flex flex-col items-center px-5 py-8"
-                  ><svg
-                    class="ph-icon size-6 opacity-60"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <rect
-                      x="3.25"
-                      y="4.75"
-                      width="17.5"
-                      height="14.5"
-                      rx="2.5"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                    ></rect>
-                    <circle
-                      cx="8.75"
-                      cy="9.75"
-                      r="1.5"
-                      stroke="currentColor"
-                      stroke-width="1.4"
-                    ></circle>
-                    <path
-                      d="m4.5 16.5 4.3-4.2a2 2 0 0 1 2.8 0l2.2 2.2 2.3-2.3a2 2 0 0 1 2.8 0l1.4 1.4"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    ></path></svg
-                  ><span
-                    class="ph-tag mt-3 font-display text-[0.58rem] tracking-[0.22em] uppercase opacity-90"
-                    >Placeholder</span
-                  ><span
-                    class="ph-label mt-2 max-w-[24ch] font-display text-[0.8rem] leading-tight tracking-[0.06em] uppercase"
-                    >Map</span
-                  ><span
-                    class="ph-note mt-2 max-w-[30ch] text-xs leading-snug opacity-85"
-                    >Campus map goes here</span
-                  ></span
-                >
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-line bg-white p-5">
+                <p class="eyebrow text-purple">Students &amp; families</p>
+                <p class="mt-3 text-sm leading-relaxed text-muted">
+                  Interested in joining? Students of all backgrounds and
+                  schools are invited to come to a meeting and see what we do.
+                </p>
               </div>
-              <div class="mt-5 grid gap-4 sm:grid-cols-2">
-                <div class="rounded-2xl border border-line bg-white p-5">
-                  <p class="eyebrow text-purple">Students &amp; families</p>
-                  <p class="mt-3 text-sm leading-relaxed text-muted">
-                    Interested in joining? Students of all backgrounds and
-                    schools are invited to come to a meeting and see what we do.
-                  </p>
-                </div>
-                <div class="rounded-2xl border border-line bg-white p-5">
-                  <p class="eyebrow text-purple">Sponsors &amp; mentors</p>
-                  <p class="mt-3 text-sm leading-relaxed text-muted">
-                    Ask for our sponsorship overview or come visit the shop
-                    during build season.
-                  </p>
-                </div>
+              <div class="rounded-2xl border border-line bg-white p-5">
+                <p class="eyebrow text-purple">Sponsors &amp; mentors</p>
+                <p class="mt-3 text-sm leading-relaxed text-muted">
+                  Ask for our sponsorship overview or come to a meeting
+                  during build season.
+                </p>
               </div>
             </div>
           </div>
@@ -899,7 +852,10 @@
               <p class="mt-6 max-w-xs text-sm leading-relaxed text-paper/60">
                 A student robotics team at Lake Washington High School in Kirkland, Washington. We design, build and program a robot for the FIRST Robotics Competition each year.
               </p>
-              <div class="mt-6 flex items-center gap-2">
+              <nav
+                class="mt-6 flex items-center gap-2"
+                aria-label="Code Purple on other sites"
+              >
                 <a
                   href="https://instagram.com/code_purple_5827"
                   target="_blank"
@@ -936,7 +892,44 @@
                       fill="currentColor"
                     ></circle></svg
                 ></a>
-              </div>
+                <a
+                  href="https://github.com/FRC5827"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Code Purple on GitHub"
+                  class="grid size-9 place-items-center rounded-full border border-white/15 text-paper/70 transition-colors hover:border-lilac hover:text-lilac"
+                  ><svg
+                    class="size-4"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M12 1.8a10.3 10.3 0 0 0-3.25 20.06c.51.1.7-.22.7-.49v-1.9c-2.87.62-3.48-1.22-3.48-1.22-.47-1.2-1.15-1.52-1.15-1.52-.94-.64.07-.63.07-.63 1.04.08 1.59 1.07 1.59 1.07.92 1.58 2.42 1.12 3.01.86.09-.67.36-1.12.65-1.38-2.29-.26-4.7-1.15-4.7-5.1 0-1.13.4-2.05 1.06-2.77-.1-.26-.46-1.31.1-2.73 0 0 .87-.28 2.85 1.06a9.9 9.9 0 0 1 5.19 0c1.98-1.34 2.85-1.06 2.85-1.06.56 1.42.2 2.47.1 2.73a3.98 3.98 0 0 1 1.06 2.77c0 3.96-2.42 4.84-4.72 5.1.37.32.7.95.7 1.92v2.84c0 .27.19.6.71.49A10.3 10.3 0 0 0 12 1.8Z"
+                    ></path></svg
+                ></a>
+                <a
+                  href="https://www.thebluealliance.com/team/5827"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Code Purple on The Blue Alliance (TBA)"
+                  class="grid size-9 place-items-center rounded-full border border-white/15 text-paper/70 transition-colors hover:border-lilac hover:text-lilac"
+                  ><span
+                    class="font-display text-[0.68rem] leading-none tracking-[0.06em]"
+                    >TBA</span
+                  ></a>
+                <a
+                  href="https://www.match13.com/team/5827"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Code Purple on Match13 (M13)"
+                  class="grid size-9 place-items-center rounded-full border border-white/15 text-paper/70 transition-colors hover:border-lilac hover:text-lilac"
+                  ><span
+                    class="font-display text-[0.68rem] leading-none tracking-[0.06em]"
+                    >M13</span
+                  ></a>
+              </nav>
             </div>
             <div>
               <h2 class="eyebrow text-lilac">Explore</h2>
@@ -947,6 +940,13 @@
                     href="../"
                    
                     >Home</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="text-paper/65 transition-colors hover:text-white"
+                    href="../robots/"
+                    >Robots</a
                   >
                 </li>
                 <li>
@@ -992,33 +992,6 @@
                     href="../contact/"
                    
                     >Contact</a
-                  >
-                </li>
-                <li>
-                  <a
-                    class="text-paper/65 transition-colors hover:text-white"
-                    href="https://github.com/FRC5827"
-                    target="_blank"
-                    rel="noreferrer"
-                    >GitHub</a
-                  >
-                </li>
-                <li>
-                  <a
-                    class="text-paper/65 transition-colors hover:text-white"
-                    href="https://www.thebluealliance.com/team/5827"
-                    target="_blank"
-                    rel="noreferrer"
-                    >The Blue Alliance</a
-                  >
-                </li>
-                <li>
-                  <a
-                    class="text-paper/65 transition-colors hover:text-white"
-                    href="https://www.match13.com/team/5827"
-                    target="_blank"
-                    rel="noreferrer"
-                    >Match13</a
                   >
                 </li>
               </ul>
@@ -1067,9 +1040,6 @@
             <p>© 2026 Code Purple · FRC Team 5827. All rights reserved.</p>
             <p class="font-display tracking-[0.2em]">1011011000011</p>
           </div>
-          <p class="mt-3 text-xs text-paper/50">
-            Site under construction. Team photos are placeholders.
-          </p>
         </div>
         <div
           aria-hidden="true"

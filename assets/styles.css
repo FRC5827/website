@@ -2821,8 +2821,11 @@
 #mobile-menu.is-open nav a:nth-child(6) {
   transition-delay: 280ms;
 }
-#mobile-menu.is-open > a {
+#mobile-menu.is-open nav a:nth-child(7) {
   transition-delay: 320ms;
+}
+#mobile-menu.is-open > a {
+  transition-delay: 360ms;
 }
 @media (prefers-reduced-motion: reduce) {
   #mobile-menu,
@@ -2841,4 +2844,11 @@
 .hero-slide.is-leaving .ph-body {
   opacity: 0;
   transition: opacity 0.2s ease;
+}
+
+/* Season archive tiles are not links yet, so they stay still on hover. */
+.card--static:hover {
+  border-color: var(--color-line);
+  transform: none;
+  box-shadow: none;
 }

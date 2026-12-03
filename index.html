@@ -81,6 +81,10 @@
                 >Home</a
               ><a
                 class="rounded-full px-3.5 py-2 text-[0.9rem] transition-colors text-ink/65 hover:bg-ink/5 hover:text-ink"
+                href="robots/"
+                >Robots</a
+              ><a
+                class="rounded-full px-3.5 py-2 text-[0.9rem] transition-colors text-ink/65 hover:bg-ink/5 hover:text-ink"
                 href="about/"
                
                 >About</a
@@ -161,6 +165,10 @@
                 href="index.html"
                
                 >Home</a
+              ><a
+                class="flex items-center justify-between rounded-xl px-4 py-3 text-[1.02rem] transition-colors text-ink/75 hover:bg-ink/5"
+                href="robots/"
+                >Robots</a
               ><a
                 class="flex items-center justify-between rounded-xl px-4 py-3 text-[1.02rem] transition-colors text-ink/75 hover:bg-ink/5"
                 href="about/"
@@ -901,7 +909,7 @@
                         >Robot photo</span
                       ><span
                         class="ph-note mt-2 max-w-[30ch] text-xs leading-snug opacity-85"
-                        >Robot reveal coming soon</span
+                        >Build season</span
                       ></span
                     >
                   </div>
@@ -1419,7 +1427,7 @@
                 <p
                   class="mt-5 max-w-xl text-[1.02rem] leading-relaxed text-muted"
                 >
-                  We are still collecting photos from build season and competitions. The full gallery will go here.
+                  Build season, competition days and the people behind the robot.
                 </p>
               </div>
             </div>
@@ -1667,11 +1675,6 @@
                 </div>
               </div>
             </div>
-            <p
-              class="mt-6 font-display text-[0.58rem] tracking-[0.2em] text-muted uppercase"
-            >
-              Full gallery coming soon
-            </p>
           </div>
         </section>
         <section class="bg-paper py-16 sm:py-20">
@@ -1841,7 +1844,10 @@
               <p class="mt-6 max-w-xs text-sm leading-relaxed text-paper/60">
                 A student robotics team at Lake Washington High School in Kirkland, Washington. We design, build and program a robot for the FIRST Robotics Competition each year.
               </p>
-              <div class="mt-6 flex items-center gap-2">
+              <nav
+                class="mt-6 flex items-center gap-2"
+                aria-label="Code Purple on other sites"
+              >
                 <a
                   href="https://instagram.com/code_purple_5827"
                   target="_blank"
@@ -1878,7 +1884,44 @@
                       fill="currentColor"
                     ></circle></svg
                 ></a>
-              </div>
+                <a
+                  href="https://github.com/FRC5827"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Code Purple on GitHub"
+                  class="grid size-9 place-items-center rounded-full border border-white/15 text-paper/70 transition-colors hover:border-lilac hover:text-lilac"
+                  ><svg
+                    class="size-4"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M12 1.8a10.3 10.3 0 0 0-3.25 20.06c.51.1.7-.22.7-.49v-1.9c-2.87.62-3.48-1.22-3.48-1.22-.47-1.2-1.15-1.52-1.15-1.52-.94-.64.07-.63.07-.63 1.04.08 1.59 1.07 1.59 1.07.92 1.58 2.42 1.12 3.01.86.09-.67.36-1.12.65-1.38-2.29-.26-4.7-1.15-4.7-5.1 0-1.13.4-2.05 1.06-2.77-.1-.26-.46-1.31.1-2.73 0 0 .87-.28 2.85 1.06a9.9 9.9 0 0 1 5.19 0c1.98-1.34 2.85-1.06 2.85-1.06.56 1.42.2 2.47.1 2.73a3.98 3.98 0 0 1 1.06 2.77c0 3.96-2.42 4.84-4.72 5.1.37.32.7.95.7 1.92v2.84c0 .27.19.6.71.49A10.3 10.3 0 0 0 12 1.8Z"
+                    ></path></svg
+                ></a>
+                <a
+                  href="https://www.thebluealliance.com/team/5827"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Code Purple on The Blue Alliance (TBA)"
+                  class="grid size-9 place-items-center rounded-full border border-white/15 text-paper/70 transition-colors hover:border-lilac hover:text-lilac"
+                  ><span
+                    class="font-display text-[0.68rem] leading-none tracking-[0.06em]"
+                    >TBA</span
+                  ></a>
+                <a
+                  href="https://www.match13.com/team/5827"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Code Purple on Match13 (M13)"
+                  class="grid size-9 place-items-center rounded-full border border-white/15 text-paper/70 transition-colors hover:border-lilac hover:text-lilac"
+                  ><span
+                    class="font-display text-[0.68rem] leading-none tracking-[0.06em]"
+                    >M13</span
+                  ></a>
+              </nav>
             </div>
             <div>
               <h2 class="eyebrow text-lilac">Explore</h2>
@@ -1889,6 +1932,13 @@
                     href="index.html"
                    
                     >Home</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="text-paper/65 transition-colors hover:text-white"
+                    href="robots/"
+                    >Robots</a
                   >
                 </li>
                 <li>
@@ -1934,33 +1984,6 @@
                     href="contact/"
                    
                     >Contact</a
-                  >
-                </li>
-                <li>
-                  <a
-                    class="text-paper/65 transition-colors hover:text-white"
-                    href="https://github.com/FRC5827"
-                    target="_blank"
-                    rel="noreferrer"
-                    >GitHub</a
-                  >
-                </li>
-                <li>
-                  <a
-                    class="text-paper/65 transition-colors hover:text-white"
-                    href="https://www.thebluealliance.com/team/5827"
-                    target="_blank"
-                    rel="noreferrer"
-                    >The Blue Alliance</a
-                  >
-                </li>
-                <li>
-                  <a
-                    class="text-paper/65 transition-colors hover:text-white"
-                    href="https://www.match13.com/team/5827"
-                    target="_blank"
-                    rel="noreferrer"
-                    >Match13</a
                   >
                 </li>
               </ul>
@@ -2009,9 +2032,6 @@
             <p>© 2026 Code Purple · FRC Team 5827. All rights reserved.</p>
             <p class="font-display tracking-[0.2em]">1011011000011</p>
           </div>
-          <p class="mt-3 text-xs text-paper/50">
-            Site under construction. Team photos are placeholders.
-          </p>
         </div>
         <div
           aria-hidden="true"
