@@ -1,0 +1,23 @@
+/* Small additions for the static build. The compiled design styles live in styles.css. */
+
+/* The mobile menu is present in the HTML and hidden until the menu button is pressed. */
+#mobile-menu[hidden] {
+  display: none;
+}
+
+/* Two icons share the button's single grid cell; aria-expanded picks which one shows. */
+[aria-controls="mobile-menu"] svg {
+  grid-area: 1 / 1;
+}
+
+[aria-controls="mobile-menu"] .icon-close {
+  display: none;
+}
+
+[aria-controls="mobile-menu"][aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+[aria-controls="mobile-menu"][aria-expanded="true"] .icon-close {
+  display: block;
+}
