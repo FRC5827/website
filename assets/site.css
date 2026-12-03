@@ -607,3 +607,21 @@
   -webkit-mask-image: url("logos/match13-mark.png");
   mask-image: url("logos/match13-mark.png");
 }
+
+/* The contact CTA sits after the sponsor button, but only where the header
+   has room for it next to the full desktop nav. */
+.header-contact {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .header-contact {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1099.98px) {
+  .header-contact {
+    display: none;
+  }
+}
