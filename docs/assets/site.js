@@ -49,7 +49,10 @@
         observer.unobserve(entry.target);
       });
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+    // Start the reveal just before the element reaches the viewport, so the
+    // fade is already under way when it becomes readable instead of starting
+    // after the reader has scrolled past it.
+    { rootMargin: "10% 0px 20% 0px", threshold: 0 },
   );
 
   reveals.forEach((element) => observer.observe(element));
