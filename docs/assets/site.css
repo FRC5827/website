@@ -522,4 +522,8 @@
   .wave-divider.text-ink {
     color: var(--color-ink);
   }
+
+  .wave-divider.wave-ticker {
+    color: var(--color-purple);
+  }
 }
