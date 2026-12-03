@@ -8,22 +8,24 @@ nothing to install.
 
 ## Pages
 
-| File              | Page                     |
-| ----------------- | ------------------------ |
-| `index.html`      | Home                     |
-| `about.html`      | About                    |
-| `subteams.html`   | Subteams                 |
-| `leadership.html` | Leadership and mentors   |
-| `sponsors.html`   | Sponsorship              |
-| `contact.html`    | Contact                  |
-| `404.html`        | Not-found fallback       |
+The published site lives in `docs/`:
+
+| File                    | Page                   |
+| ----------------------- | ---------------------- |
+| `docs/index.html`       | Home                   |
+| `docs/about.html`       | About                  |
+| `docs/subteams.html`    | Subteams               |
+| `docs/leadership.html`  | Leadership and mentors |
+| `docs/sponsors.html`    | Sponsorship            |
+| `docs/contact.html`     | Contact                |
+| `docs/404.html`         | Not-found fallback     |
 
 ## Editing
 
-- Page copy lives directly in the HTML files.
-- `assets/styles.css` is the site stylesheet; `assets/site.css` adds the static
+- Page copy lives directly in the HTML files in `docs/`.
+- `docs/assets/styles.css` is the site stylesheet; `docs/assets/site.css` adds the static
   mobile-menu rules.
-- `assets/site.js` handles the mobile menu and scroll-reveal animations.
+- `docs/assets/site.js` handles the mobile menu and scroll-reveal animations.
 - Every photo, headshot, map and logo is a styled placeholder. Replace the `.ph` block
   with an `<img>` when the real asset is available.
 - The sponsor roster is intentionally empty. The Sponsors page invites sponsors rather
@@ -33,7 +35,7 @@ nothing to install.
 ## Preview locally
 
 ```bash
-python3 -m http.server 5173
+python3 -m http.server 5173 --directory docs
 ```
 
 Open `http://127.0.0.1:5173/`. `404.html` uses a `/website/` base for GitHub Pages, so
@@ -41,12 +43,12 @@ preview unknown paths through that path if needed.
 
 ## GitHub Pages
 
-The repository publishes directly from `main` / (root) at
+The repository publishes from `main` / `/docs` at
 <https://frc5827.github.io/website/>. Commit and push; GitHub Pages rebuilds.
 
-- `.nojekyll` keeps Pages from running Jekyll over the files.
+- `docs/.nojekyll` keeps Pages from running Jekyll over the files.
 - Internal links are relative `.html` files, so they work under `/website/` without a
   router or rewrite rule.
-- `404.html` is served for unknown paths.
+- `docs/404.html` is served for unknown paths.
 - The `<base>` in `404.html` and the `og:url` meta tags assume the project stays at
   `FRC5827/website`. Update those if the repository or domain changes.
