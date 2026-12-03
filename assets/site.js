@@ -1,28 +1,43 @@
-/* Vanilla interactions for the static site: mobile menu and scroll reveals. */
+/* Vanilla interactions for the static site: mobile menu, entrance reveals. */
 (() => {
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  // The header drops in with the page.
+  const header = document.querySelector("header");
+  if (header && !reducedMotion) header.classList.add("rise");
+
   const menuButton = document.querySelector(
     'button[aria-controls="mobile-menu"]',
   );
   const menu = document.getElementById("mobile-menu");
 
   if (menuButton && menu) {
+    const isOpen = () => menu.classList.contains("is-open");
+
     const setOpen = (open) => {
-      menu.hidden = !open;
+      menu.classList.toggle("is-open", open);
+      if (open) {
+        menu.removeAttribute("inert");
+      } else {
+        menu.setAttribute("inert", "");
+      }
       menuButton.setAttribute("aria-expanded", String(open));
       menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       document.body.style.overflow = open ? "hidden" : "";
     };
 
-    menuButton.addEventListener("click", () => setOpen(menu.hidden));
+    menuButton.addEventListener("click", () => setOpen(!isOpen()));
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !menu.hidden) setOpen(false);
+      if (event.key === "Escape" && isOpen()) setOpen(false);
     });
 
     window
       .matchMedia("(min-width: 1024px)")
       .addEventListener("change", (event) => {
-        if (event.matches && !menu.hidden) setOpen(false);
+        if (event.matches && isOpen()) setOpen(false);
       });
 
     menu.addEventListener("click", (event) => {
@@ -30,12 +45,27 @@
     });
   }
 
+  // Tag the rest of the page content so it rises in as it reaches the viewport.
+  if (!reducedMotion) {
+    document.querySelectorAll("main section, footer").forEach((section) => {
+      if (section.querySelector(".rise, .rise-late")) return;
+      let step = 0;
+      section
+        .querySelectorAll(
+          "h2, h3, p, dl, ul, ol, form, figure, blockquote, .card",
+        )
+        .forEach((block) => {
+          if (block.closest(".reveal") || block.closest(".ph")) return;
+          block.classList.add("reveal");
+          block.style.transitionDelay = `${Math.min(step, 5) * 70}ms`;
+          step += 1;
+        });
+    });
+  }
+
   const reveals = Array.from(document.querySelectorAll(".reveal"));
   if (!reveals.length) return;
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
   if (reducedMotion || !("IntersectionObserver" in window)) {
     reveals.forEach((element) => element.classList.add("is-visible"));
     return;
