@@ -582,6 +582,15 @@ header a[aria-current="page"] {
   color: var(--color-purple);
 }
 
+/* Real photos in the season archive. Years without a photo keep the .ph tile. */
+.robot-photo {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid var(--color-line);
+  background-color: var(--dark-surface-deep);
+  object-fit: cover;
+}
+
 /* Footer social marks: TBA and Match13 use their logos, tinted by the link. */
 .brand-mark {
   display: block;
