@@ -533,7 +533,7 @@
                 <button
                   type="button"
                   class="leader-dialog__close"
-                  aria-label="Close leadership bio"
+                  aria-label="Close profile"
                 >
                   <svg
                     class="size-4"
@@ -553,7 +553,7 @@
                 <div
                   class="ph ph--dark leader-dialog__photo"
                   role="img"
-                  aria-label="Leader photo placeholder"
+                  aria-label="Profile photo placeholder"
                 >
                   <span class="ph-corner">Img</span
                   ><span class="ph-body flex flex-col items-center px-5 py-8"
@@ -592,7 +592,7 @@
                       >Placeholder</span
                     ><span
                       class="ph-label mt-2 max-w-[24ch] font-display text-[0.8rem] leading-tight tracking-[0.06em] uppercase"
-                      >Leader photo</span
+                      >Profile photo</span
                     ></span
                   >
                 </div>
@@ -631,17 +631,24 @@
                 </p>
               </div>
             </div>
-            <div class="mt-11 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <div class="reveal h-full">
-                <article
-                  class="flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-                >
-                  <div
-                    class="ph ph--dark size-16 shrink-0 rounded-xl"
-                    role="img"
-                    aria-label="Photo placeholder"
-                  >
-                    <span class="flex items-center justify-center"
+            <div class="mt-11 space-y-8">
+              <div>
+                <h3 class="eyebrow text-lilac">Head coach</h3>
+                <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div class="reveal h-full">
+                    <button
+                      type="button"
+                      class="mentor-card flex h-full w-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+                      data-leader-kicker="Head coach"
+                      data-leader-title="Head Coach"
+                      data-leader-bio="Leads the coaching staff and works with the team through the season."
+                    >
+                      <span
+                        class="ph ph--dark size-16 shrink-0 rounded-xl"
+                        role="img"
+                        aria-label="Photo placeholder"
+                      >
+                        <span class="flex items-center justify-center"
                       ><svg
                         class="size-4 opacity-70"
                         viewBox="0 0 24 24"
@@ -673,27 +680,36 @@
                           stroke-linejoin="round"
                         ></path></svg
                     ></span>
+                      </span>
+                      <span class="block">
+                        <span class="block font-display text-[0.95rem] uppercase">
+                          Head Coach
+                        </span>
+                        <span class="mt-1 block text-xs text-paper/60">
+                          Placeholder
+                        </span>
+                      </span>
+                    </button>
                   </div>
-                  <div>
-                    <h3 class="font-display text-[0.95rem] uppercase">
-                      Club Advisor
-                    </h3>
-                    <p class="mt-1 text-xs text-paper/60">
-                      Placeholder
-                    </p>
-                  </div>
-                </article>
+                </div>
               </div>
-              <div class="reveal h-full" style="transition-delay: 60ms">
-                <article
-                  class="flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-                >
-                  <div
-                    class="ph ph--dark size-16 shrink-0 rounded-xl"
-                    role="img"
-                    aria-label="Photo placeholder"
-                  >
-                    <span class="flex items-center justify-center"
+              <div class="border-t border-white/10 pt-8">
+                <h3 class="eyebrow text-lilac">Coaches</h3>
+                <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div class="reveal h-full" style="transition-delay: 60ms">
+                    <button
+                      type="button"
+                      class="mentor-card flex h-full w-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+                      data-leader-kicker="Coaches"
+                      data-leader-title="Coach"
+                      data-leader-bio="Guides the team through the season and helps students plan, build and compete."
+                    >
+                      <span
+                        class="ph ph--dark size-16 shrink-0 rounded-xl"
+                        role="img"
+                        aria-label="Photo placeholder"
+                      >
+                        <span class="flex items-center justify-center"
                       ><svg
                         class="size-4 opacity-70"
                         viewBox="0 0 24 24"
@@ -725,25 +741,36 @@
                           stroke-linejoin="round"
                         ></path></svg
                     ></span>
+                      </span>
+                      <span class="block">
+                        <span class="block font-display text-[0.95rem] uppercase">
+                          Coach
+                        </span>
+                        <span class="mt-1 block text-xs text-paper/60">
+                          Placeholder
+                        </span>
+                      </span>
+                    </button>
                   </div>
-                  <div>
-                    <h3 class="font-display text-[0.95rem] uppercase">Coach</h3>
-                    <p class="mt-1 text-xs text-paper/60">
-                      Placeholder
-                    </p>
-                  </div>
-                </article>
+                </div>
               </div>
-              <div class="reveal h-full" style="transition-delay: 120ms">
-                <article
-                  class="flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-                >
-                  <div
-                    class="ph ph--dark size-16 shrink-0 rounded-xl"
-                    role="img"
-                    aria-label="Photo placeholder"
-                  >
-                    <span class="flex items-center justify-center"
+              <div class="border-t border-white/10 pt-8">
+                <h3 class="eyebrow text-lilac">Mentors</h3>
+                <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div class="reveal h-full" style="transition-delay: 120ms">
+                    <button
+                      type="button"
+                      class="mentor-card flex h-full w-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+                      data-leader-kicker="Mentors"
+                      data-leader-title="Mentor"
+                      data-leader-bio="A volunteer, parent or engineer who shares their experience and works with students across every subteam."
+                    >
+                      <span
+                        class="ph ph--dark size-16 shrink-0 rounded-xl"
+                        role="img"
+                        aria-label="Photo placeholder"
+                      >
+                        <span class="flex items-center justify-center"
                       ><svg
                         class="size-4 opacity-70"
                         viewBox="0 0 24 24"
@@ -775,16 +802,18 @@
                           stroke-linejoin="round"
                         ></path></svg
                     ></span>
+                      </span>
+                      <span class="block">
+                        <span class="block font-display text-[0.95rem] uppercase">
+                          Mentor
+                        </span>
+                        <span class="mt-1 block text-xs text-paper/60">
+                          Placeholder
+                        </span>
+                      </span>
+                    </button>
                   </div>
-                  <div>
-                    <h3 class="font-display text-[0.95rem] uppercase">
-                      Mentor
-                    </h3>
-                    <p class="mt-1 text-xs text-paper/60">
-                      Placeholder
-                    </p>
-                  </div>
-                </article>
+                </div>
               </div>
             </div>
           </div>

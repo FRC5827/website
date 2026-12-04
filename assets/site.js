@@ -95,7 +95,7 @@
     const closeButton = leaderDialog.querySelector(".leader-dialog__close");
 
     document
-      .querySelectorAll(".org-node[data-leader-title]")
+      .querySelectorAll("button[data-leader-title]")
       .forEach((button) => {
         button.addEventListener("click", () => {
           roleTitle.textContent = button.dataset.leaderTitle;
