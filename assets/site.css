@@ -102,8 +102,7 @@
 
 .org-node--cto {
   min-height: 118px;
-  border-color: var(--color-purple);
-  box-shadow: 0 16px 36px -28px rgba(123, 63, 212, 0.55);
+  border-color: var(--color-muted);
 }
 
 .org-node--strategy {
@@ -391,6 +390,107 @@
   }
 }
 
+/* Leadership nodes open a short bio in a dialog. */
+button.org-node {
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+button.org-node:hover {
+  border-color: var(--color-lilac);
+  transform: translateY(-2px);
+}
+
+.org-node:focus-visible {
+  outline: 2px solid var(--dark-accent);
+  outline-offset: 3px;
+}
+
+.leader-dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  max-width: 100%;
+  /* The global reset zeroes dialog margins, which also removes the browser's
+     auto margins that center a modal. Restore them. */
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  background-color: var(--dark-card);
+  color: var(--dark-text);
+  box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.8);
+}
+
+.leader-dialog::backdrop {
+  background-color: rgba(9, 4, 16, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.leader-dialog__inner {
+  position: relative;
+  padding: 1.1rem 1.4rem 1.6rem;
+}
+
+.leader-dialog__close {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.35rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background-color: var(--dark-surface);
+  color: var(--dark-text);
+  cursor: pointer;
+}
+
+.leader-dialog__close:hover {
+  border-color: var(--color-lilac);
+  color: var(--dark-accent);
+}
+
+.leader-dialog__photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.leader-dialog h3 {
+  margin-top: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.leader-dialog__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--color-line);
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dark-muted);
+}
+
+.leader-dialog__bio {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--dark-muted);
+}
+
 /* Flowing section dividers */
 .wave-track {
   transform-box: view-box;
@@ -582,6 +682,15 @@ header a[aria-current="page"] {
   color: var(--color-purple);
 }
 
+/* Real photos in the season archive. Years without a photo keep the .ph tile. */
+.robot-photo {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid var(--color-line);
+  background-color: var(--dark-surface-deep);
+  object-fit: cover;
+}
+
 /* Footer social marks: TBA and Match13 use their logos, tinted by the link. */
 .brand-mark {
   display: block;
@@ -667,7 +776,7 @@ header a[aria-current="page"] {
   border: 1.5px dashed #b9a7d3;
   border-radius: 1rem;
   background: #fff;
-  color: var(--color-muted);
+  color: #65527e;
   font-family: var(--font-display);
   font-size: 0.6rem;
   line-height: 1.5;
@@ -707,12 +816,31 @@ header a[aria-current="page"] {
   display: grid;
   gap: 0.9rem;
 }
+
+/* The tier name and amount sit beside the logo row once there is room. */
+@media (min-width: 768px) {
+  .sponsor-tier {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
 .sponsor-tier__label {
   font-family: var(--font-display);
   font-size: 0.88rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-ink);
+  color: var(--dark-text);
+}
+
+.sponsor-tier__amount {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 .sponsor-tier .logo-marquee {
@@ -735,28 +863,3 @@ header a[aria-current="page"] {
   animation-duration: 36s;
 }
 
-
-/* Embedded sponsorship packet. */
-
-.packet-frame {
-  margin-top: 2.5rem;
-  overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: 1.25rem;
-  background: #fff;
-  box-shadow: 0 30px 70px -60px rgba(21, 10, 36, 0.55);
-}
-
-.packet-frame iframe {
-  display: block;
-  width: 100%;
-  height: min(78vh, 760px);
-  border: 0;
-}
-
-.packet-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}

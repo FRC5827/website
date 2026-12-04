@@ -55,7 +55,7 @@
           "h2, h3, p, dl, ul, ol, form, figure, blockquote, .card",
         )
         .forEach((block) => {
-          if (block.closest(".reveal") || block.closest(".ph")) return;
+          if (block.closest(".reveal") || block.closest(".ph") || block.closest("dialog")) return;
           block.classList.add("reveal");
           block.style.transitionDelay = `${Math.min(step, 5) * 70}ms`;
           step += 1;
@@ -86,4 +86,30 @@
   );
 
   reveals.forEach((element) => observer.observe(element));
+  // Leadership chart: each role opens a short profile.
+  const leaderDialog = document.getElementById("leader-dialog");
+  if (leaderDialog && typeof leaderDialog.showModal === "function") {
+    const roleTitle = leaderDialog.querySelector("[data-leader-role]");
+    const roleKicker = leaderDialog.querySelector("[data-leader-kicker]");
+    const roleBio = leaderDialog.querySelector("[data-leader-bio]");
+    const closeButton = leaderDialog.querySelector(".leader-dialog__close");
+
+    document
+      .querySelectorAll(".org-node[data-leader-title]")
+      .forEach((button) => {
+        button.addEventListener("click", () => {
+          roleTitle.textContent = button.dataset.leaderTitle;
+          roleKicker.textContent = button.dataset.leaderKicker;
+          roleBio.textContent = button.dataset.leaderBio;
+          leaderDialog.showModal();
+        });
+      });
+
+    closeButton?.addEventListener("click", () => leaderDialog.close());
+
+    leaderDialog.addEventListener("click", (event) => {
+      if (event.target === leaderDialog) leaderDialog.close();
+    });
+  }
+
 })();
