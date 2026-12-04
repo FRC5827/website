@@ -417,100 +417,217 @@
                 aria-label="Leadership organization chart"
               >
                 <div class="org-ceo-row">
-                  <div class="org-node org-node--ceo">
+                  <button
+                    type="button"
+                    class="org-node org-node--ceo"
+                    data-leader-kicker="C-Suite"
+                    data-leader-title="CEO"
+                    data-leader-bio="Leads the team and keeps the officers, leads and mentors pointed at the same goals for the season."
+                  >
                     <span class="org-kicker font-display">C-Suite</span>
                     <span class="org-title font-display">CEO</span>
-                  </div>
+                  </button>
                 </div>
 
                 <div class="org-branches">
                   <div class="org-bus" aria-hidden="true"></div>
 
                   <div class="org-branch org-branch--coo">
-                    <div class="org-node org-node--coo">
+                    <button
+                      type="button"
+                      class="org-node org-node--coo"
+                      data-leader-kicker="C-Suite"
+                      data-leader-title="COO"
+                      data-leader-bio="Runs operations and finances, and oversees the Marketing &amp; Outreach Lead."
+                    >
                       <span class="org-kicker font-display">C-Suite</span>
                       <span class="org-title font-display">COO</span>
-                    </div>
+                    </button>
                     <div class="org-child">
-                      <div class="org-node org-node--dashed org-node--muted">
-                        <span class="org-kicker font-display"
-                          >Reports to COO</span
-                        >
-                        <span class="org-title font-display"
-                          >Marketing &amp; Outreach Lead</span
-                        >
-                      </div>
+                      <button
+                        type="button"
+                        class="org-node org-node--dashed org-node--muted"
+                        data-leader-kicker="Reports to COO"
+                        data-leader-title="Marketing &amp; Outreach Lead"
+                        data-leader-bio="Reports to the COO and leads social media, community events and sponsor work."
+                      >
+                        <span class="org-kicker font-display">Reports to COO</span>
+                        <span class="org-title font-display">Marketing &amp; Outreach Lead</span>
+                      </button>
                     </div>
                   </div>
 
                   <div class="org-branch org-branch--strategy">
-                    <div class="org-node org-node--strategy">
-                      <span class="org-kicker font-display"
-                        >Reports to CEO</span
-                      >
+                    <button
+                      type="button"
+                      class="org-node org-node--strategy"
+                      data-leader-kicker="Reports to CEO"
+                      data-leader-title="Strategy Lead"
+                      data-leader-bio="Reports to the CEO and handles planning, keeping the season schedule and priorities in view."
+                    >
+                      <span class="org-kicker font-display">Reports to CEO</span>
                       <span class="org-title font-display">Strategy Lead</span>
-                    </div>
+                    </button>
                   </div>
 
                   <div class="org-branch org-branch--cto">
-                    <div class="org-node org-node--cto">
+                    <button
+                      type="button"
+                      class="org-node org-node--cto"
+                      data-leader-kicker="C-Suite"
+                      data-leader-title="CTO"
+                      data-leader-bio="Runs the shop and oversees the Safety Captain, CAD Design Lead, Build Lead, Electrical Lead and Code Lead."
+                    >
                       <span class="org-kicker font-display">C-Suite</span>
                       <span class="org-title font-display">CTO</span>
-                    </div>
+                    </button>
                     <div class="org-team-wrap">
                       <div class="org-team">
                         <div class="org-team-item">
-                          <div
+                          <button
+                            type="button"
                             class="org-node org-node--dashed org-node--tech"
+                            data-leader-kicker="Reports to CTO"
+                            data-leader-title="Safety Captain"
+                            data-leader-bio="Reports to the CTO and keeps the shop, tools and competitions safe."
                           >
-                            <span class="org-title font-display"
-                              >Safety<br />Captain</span
-                            >
-                          </div>
+                            <span class="org-title font-display">Safety<br />Captain</span>
+                          </button>
                         </div>
                         <div class="org-team-item">
-                          <div
+                          <button
+                            type="button"
                             class="org-node org-node--dashed org-node--tech"
+                            data-leader-kicker="Reports to CTO"
+                            data-leader-title="CAD Design Lead"
+                            data-leader-bio="Reports to the CTO and leads design, modeling every part in CAD before it gets built."
                           >
-                            <span class="org-title font-display"
-                              >CAD<br />Design Lead</span
-                            >
-                          </div>
+                            <span class="org-title font-display">CAD<br />Design Lead</span>
+                          </button>
                         </div>
                         <div class="org-team-item">
-                          <div
+                          <button
+                            type="button"
                             class="org-node org-node--dashed org-node--tech"
+                            data-leader-kicker="Reports to CTO"
+                            data-leader-title="Build Lead"
+                            data-leader-bio="Reports to the CTO and leads fabrication and assembly, turning parts into a robot."
                           >
-                            <span class="org-title font-display"
-                              >Build<br />Lead</span
-                            >
-                          </div>
+                            <span class="org-title font-display">Build<br />Lead</span>
+                          </button>
                         </div>
                         <div class="org-team-item">
-                          <div
+                          <button
+                            type="button"
                             class="org-node org-node--dashed org-node--tech"
+                            data-leader-kicker="Reports to CTO"
+                            data-leader-title="Electrical Lead"
+                            data-leader-bio="Reports to the CTO and leads wiring, sensors and the electrical system."
                           >
-                            <span class="org-title font-display"
-                              >Electrical<br />Lead</span
-                            >
-                          </div>
+                            <span class="org-title font-display">Electrical<br />Lead</span>
+                          </button>
                         </div>
                         <div class="org-team-item">
-                          <div
+                          <button
+                            type="button"
                             class="org-node org-node--dashed org-node--tech"
+                            data-leader-kicker="Reports to CTO"
+                            data-leader-title="Code Lead"
+                            data-leader-bio="Reports to the CTO and leads drivetrain control, autonomous routines and the dashboards used to tune the robot."
                           >
-                            <span class="org-title font-display"
-                              >Code<br />Lead</span
-                            >
-                          </div>
+                            <span class="org-title font-display">Code<br />Lead</span>
+                          </button>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-              <p class="org-caption">Dashed boxes mark lead roles.</p>
+              <p class="org-caption">Dashed boxes mark lead roles. Select any role for a short bio.</p>
             </div>
+
+            <dialog
+              id="leader-dialog"
+              class="leader-dialog"
+              aria-labelledby="leader-dialog-title"
+            >
+              <div class="leader-dialog__inner">
+                <button
+                  type="button"
+                  class="leader-dialog__close"
+                  aria-label="Close leadership bio"
+                >
+                  <svg
+                    class="size-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M6 6l12 12M18 6 6 18"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    ></path>
+                  </svg>
+                </button>
+                <div
+                  class="ph ph--dark leader-dialog__photo"
+                  role="img"
+                  aria-label="Leader photo placeholder"
+                >
+                  <span class="ph-corner">Img</span
+                  ><span class="ph-body flex flex-col items-center px-5 py-8"
+                    ><svg
+                      class="ph-icon size-6 opacity-60"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect
+                        x="3.25"
+                        y="4.75"
+                        width="17.5"
+                        height="14.5"
+                        rx="2.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      ></rect>
+                      <circle
+                        cx="8.75"
+                        cy="9.75"
+                        r="1.5"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                      ></circle>
+                      <path
+                        d="m4.5 16.5 4.3-4.2a2 2 0 0 1 2.8 0l2.2 2.2 2.3-2.3a2 2 0 0 1 2.8 0l1.4 1.4"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path></svg
+                    ><span
+                      class="ph-tag mt-3 font-display text-[0.58rem] tracking-[0.22em] uppercase opacity-90"
+                      >Placeholder</span
+                    ><span
+                      class="ph-label mt-2 max-w-[24ch] font-display text-[0.8rem] leading-tight tracking-[0.06em] uppercase"
+                      >Leader photo</span
+                    ></span
+                  >
+                </div>
+                <p class="eyebrow mt-5 text-purple" data-leader-kicker>
+                  Leadership
+                </p>
+                <h3 id="leader-dialog-title" data-leader-role>CEO</h3>
+                <div class="leader-dialog__meta">
+                  <span>Name</span><span>Placeholder</span>
+                </div>
+                <p class="leader-dialog__bio" data-leader-bio></p>
+              </div>
+            </dialog>
           </div>
         </section>
         <section class="bg-ink py-20 text-paper sm:py-28">
