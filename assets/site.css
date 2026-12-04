@@ -414,6 +414,9 @@ button.org-node:hover {
 .leader-dialog {
   width: min(26rem, calc(100vw - 2rem));
   max-width: 100%;
+  /* The global reset zeroes dialog margins, which also removes the browser's
+     auto margins that center a modal. Restore them. */
+  margin: auto;
   padding: 0;
   border: 1px solid var(--color-line);
   border-radius: 1.5rem;
