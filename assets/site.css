@@ -496,7 +496,7 @@ button.org-node:hover {
 .leader-dialog__portrait {
   display: block;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 45%;
   background-color: var(--dark-surface);
 }
 
