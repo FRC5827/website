@@ -92,15 +92,36 @@
     const roleTitle = leaderDialog.querySelector("[data-leader-role]");
     const roleKicker = leaderDialog.querySelector("[data-leader-kicker]");
     const roleBio = leaderDialog.querySelector("[data-leader-bio]");
+    const roleName = leaderDialog.querySelector("[data-leader-name]");
+    const rolePhoto = leaderDialog.querySelector("[data-leader-photo]");
+    const rolePhotoPlaceholder = leaderDialog.querySelector(
+      "[data-leader-photo-placeholder]",
+    );
     const closeButton = leaderDialog.querySelector(".leader-dialog__close");
 
     document
       .querySelectorAll("button[data-leader-title]")
       .forEach((button) => {
         button.addEventListener("click", () => {
-          roleTitle.textContent = button.dataset.leaderTitle;
-          roleKicker.textContent = button.dataset.leaderKicker;
-          roleBio.textContent = button.dataset.leaderBio;
+          const { leaderTitle, leaderKicker, leaderBio, leaderName, leaderPhoto } =
+            button.dataset;
+          roleTitle.textContent = leaderTitle;
+          roleKicker.textContent = leaderKicker;
+          roleBio.textContent = leaderBio;
+          roleName.textContent = leaderName || "";
+          if (leaderPhoto) {
+            rolePhoto.src = leaderPhoto;
+            rolePhoto.alt = leaderName
+              ? `${leaderName}, ${leaderTitle}`
+              : leaderTitle;
+            rolePhoto.hidden = false;
+            rolePhotoPlaceholder.hidden = true;
+          } else {
+            rolePhoto.hidden = true;
+            rolePhoto.removeAttribute("src");
+            rolePhoto.alt = "";
+            rolePhotoPlaceholder.hidden = false;
+          }
           leaderDialog.showModal();
         });
       });
