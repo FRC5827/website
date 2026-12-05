@@ -441,6 +441,8 @@
                       class="org-node org-node--strategy"
                       data-leader-kicker="Reports to CEO"
                       data-leader-title="Strategy Lead"
+                      data-leader-name="Sanchit Phadke"
+                      data-leader-photo="../assets/images/leadership/strategylead.jpg"
                       data-leader-bio="Drives and handles the bot, scouts other teams, and picks alliances at competition."
                     >
                       <span class="org-kicker font-display">Reports to CEO</span>
@@ -550,10 +552,17 @@
                     ></path>
                   </svg>
                 </button>
+                <img
+                  class="leader-dialog__photo leader-dialog__portrait"
+                  alt=""
+                  data-leader-photo
+                  hidden
+                />
                 <div
                   class="ph ph--dark leader-dialog__photo"
                   role="img"
                   aria-label="Profile photo placeholder"
+                  data-leader-photo-placeholder
                 >
                   <span class="ph-corner">Img</span
                   ><span class="ph-body flex flex-col items-center px-5 py-8"
@@ -601,7 +610,7 @@
                 </p>
                 <h3 id="leader-dialog-title" data-leader-role>CEO</h3>
                 <div class="leader-dialog__meta">
-                  <span>Name</span>
+                  <span>Name</span><span data-leader-name></span>
                 </div>
                 <p class="leader-dialog__bio" data-leader-bio></p>
               </div>

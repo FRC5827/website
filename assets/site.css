@@ -441,7 +441,7 @@ button.org-node:hover {
 }
 
 .leader-dialog {
-  width: min(26rem, calc(100vw - 2rem));
+  width: min(30rem, calc(100vw - 2rem));
   max-width: 100%;
   /* The global reset zeroes dialog margins, which also removes the browser's
      auto margins that center a modal. Restore them. */
@@ -487,9 +487,21 @@ button.org-node:hover {
 }
 
 .leader-dialog__photo {
+  width: calc(100% - 2.4rem);
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 1rem;
+}
+
+.leader-dialog__portrait {
+  display: block;
+  object-fit: cover;
+  object-position: center 45%;
+  background-color: var(--dark-surface);
+}
+
+.leader-dialog__photo[hidden] {
+  display: none;
 }
 
 .leader-dialog h3 {
