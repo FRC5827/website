@@ -154,21 +154,6 @@
   font-size: 1.1rem;
 }
 
-.org-subtitle {
-  display: inline-block;
-  margin-top: 0.25rem;
-  padding: 0.28rem 0.55rem;
-  border: 1px solid rgba(123, 63, 212, 0.25);
-  border-radius: 999px;
-  background: rgba(123, 63, 212, 0.07);
-  font-size: 0.6rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-purple);
-}
-
 .org-node--tech .org-title {
   font-size: 0.8rem;
   line-height: 1.25;
@@ -188,14 +173,6 @@
 
 .org-team-item {
   min-width: 0;
-}
-
-.org-caption {
-  margin-top: 1.5rem;
-  text-align: center;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-muted);
 }
 
 .org-child--stack {
