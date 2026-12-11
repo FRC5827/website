@@ -410,6 +410,49 @@ button.org-node:hover {
   outline-offset: 3px;
 }
 
+/* Each person card shows a small chevron badge, so it reads as something that
+   opens. No extra text is needed. The badge swaps to a filled purple state on
+   hover and keyboard focus. */
+button.org-node,
+.mentor-card {
+  position: relative;
+}
+
+button.org-node::after,
+.mentor-card::after {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--org-line, #b99ae6);
+  border-radius: 999px;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c3aed' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 0.7rem;
+  pointer-events: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+button.org-node:hover::after,
+button.org-node:focus-visible::after,
+.mentor-card:hover::after,
+.mentor-card:focus-visible::after {
+  border-color: var(--color-purple);
+  background-color: var(--color-purple);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E");
+}
+
+button.org-node:hover,
+.mentor-card:hover {
+  box-shadow: 0 16px 34px -26px rgba(21, 10, 36, 0.55);
+}
+
 /* Staff levels under the coaches and mentors intro. */
 .staff-levels {
   display: flex;
